@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 贪吃蛇游戏</h1>
+            <p>使用方向键控制蛇的移动，吃到食物获得分数！</p>
+        </header>
+        
+        <div class="game-area">
+            <div class="score-board">
+                <div class="score">
+                    <span>得分: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="high-score">
+                    <span>最高分: </span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+            
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <div class="game-controls">
+                <button id="startBtn" class="btn btn-primary">开始游戏</button>
+                <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+                <button id="resetBtn" class="btn btn-danger">重新开始</button>
+            </div>
+            
+            <!-- 触摸控制按钮 -->
+            <div class="touch-controls" id="touchControls">
+                <div class="touch-control-row">
+                    <button class="touch-btn" data-direction="up">↑</button>
+                </div>
+                <div class="touch-control-row">
+                    <button class="touch-btn" data-direction="left">←</button>
+                    <button class="touch-btn" data-direction="down">↓</button>
+                    <button class="touch-btn" data-direction="right">→</button>
+                </div>
+            </div>
+            
+            <div class="game-info">
+                <div class="speed-control">
+                    <label for="speedSlider">游戏速度:</label>
+                    <div class="speed-slider-container">
+                        <input type="range" id="speedSlider" min="1" max="5" value="3" class="speed-slider">
+                        <div class="speed-labels">
+                            <span>慢</span>
+                            <span>中</span>
+                            <span>快</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructions">
+                    <h3>游戏说明：</h3>
+                    <ul>
+                        <li>使用 ↑↓←→ 方向键控制蛇的移动</li>
+                        <li>移动设备可使用屏幕下方的触摸按钮</li>
+                        <li>吃到红色食物可以增加分数和长度</li>
+                        <li>避免撞到墙壁或自己的身体</li>
+                        <li>每10分游戏内速度会提升一级</li>
+                        <li>可以在游戏开始前调节基础速度等级</li>
+                        <li>空格键可以暂停/继续游戏</li>
+                        <li>游戏会自动适应屏幕大小</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <h2>游戏结束！</h2>
+                <p>你的得分: <span id="finalScore">0</span></p>
+                <p id="newRecord" class="new-record" style="display: none;">🎉 新纪录！</p>
+                <button id="playAgainBtn" class="btn btn-primary">再玩一次</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
